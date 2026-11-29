@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumière Noël – Premium LED Christmas Fence Lights</title>
+<meta name="description" content="Premium LED Christmas Fence Lights for gardens, fences and festive displays. Order online with USD or LKR pricing.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--red:#b3122b;--green:#0f3d2e;--gold:#c9a227;--snow:#fbf8f3}
+body{font-family:Inter,system-ui,sans-serif;background:var(--snow);color:#1b1b1b}
+h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif}
+.hero{background:radial-gradient(ellipse at 70% 30%,#16573f 0,var(--green) 60%,#082a1f 100%)}
+.bulb{width:14px;height:14px;border-radius:50%;animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{50%{opacity:.35;box-shadow:none}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;background:#fff;border-radius:50%;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){.bulb,.snow i{animation:none}}
+.btn{border-radius:999px;padding:.75rem 1.6rem;font-weight:600;transition:.2s}.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.red{background:var(--red);color:#fff}.red:hover{background:#8f0e22}.ghost{border:2px solid var(--green);color:var(--green)}.ghost:hover{background:var(--green);color:#fff}
+.in{width:100%;border:1px solid #cfc8bb;border-radius:.6rem;padding:.65rem .8rem;background:#fff}
+</style></head><body>
+<header class="sticky top-0 z-40 bg-[var(--green)] text-white shadow">
+ <div class="max-w-6xl mx-auto flex items-center gap-4 px-4 h-16">
+  <a href="#home" class="brand text-xl flex items-center gap-2"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#b3122b" stroke="#c9a227" stroke-width="2"/><path d="M14 5l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="#fbf8f3"/></svg>Lumière Noël</a>
+  <nav id="nav" class="hidden md:flex gap-6 ml-8 text-sm"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
+  <div class="ml-auto flex items-center gap-3">
+   <select id="cur" aria-label="Currency" class="bg-transparent border border-white/40 rounded px-2 py-1 text-sm"><option class="text-black" value="USD">USD $</option><option class="text-black" value="LKR">LKR Rs.</option></select>
+   <button id="cartBtn" aria-label="Open cart" class="relative p-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span id="badge" class="absolute -top-1 -right-1 bg-[var(--red)] text-xs rounded-full w-5 h-5 grid place-items-center">0</span></button>
+   <button id="burger" aria-label="Menu" class="md:hidden p-2">☰</button></div></div></header>
+
+<section id="home" class="hero relative text-white overflow-hidden"><div class="snow" id="snow"></div>
+ <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center relative">
+  <div><h1 class="text-5xl md:text-6xl font-extrabold leading-tight">Make Your Christmas Shine!</h1>
+  <p class="mt-5 text-lg text-white/85 max-w-md">Line your fence, garden or porch with warm, festive light. One strand, one evening, a whole street talking about it.</p>
+  <a href="#shop" class="btn red inline-block mt-8">Shop Now</a></div>
+  <div class="relative"><img id="heroImg" alt="LED Christmas fence lights" class="rounded-2xl shadow-2xl w-full aspect-[4/3] object-cover border-4 border-[var(--gold)]/60">
+   <div class="absolute -bottom-3 left-4 right-4 flex justify-between" id="bulbs"></div></div></div></section>
+
+<section class="max-w-6xl mx-auto px-4 py-14 grid sm:grid-cols-3 gap-8 text-center">
+ <div><h3 class="text-xl font-bold text-[var(--green)]">Built for fences</h3><p class="mt-2 text-sm text-neutral-600">Made to run along garden fences and outdoor boundaries.</p></div>
+ <div><h3 class="text-xl font-bold text-[var(--green)]">Warm festive glow</h3><p class="mt-2 text-sm text-neutral-600">LED light for a bright, welcoming Christmas display.</p></div>
+ <div><h3 class="text-xl font-bold text-[var(--green)]">Buy more, save 1%</h3><p class="mt-2 text-sm text-neutral-600">Order two or more and 1% comes off the total.</p></div></section>
+
+<section id="shop" class="bg-white border-y"><div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
+ <div><img id="main" alt="Product image" class="w-full aspect-square object-cover rounded-2xl border"><div id="thumbs" class="grid grid-cols-5 gap-2 mt-3"></div></div>
+ <div><h2 id="pname" class="text-3xl font-bold text-[var(--green)]"></h2><p id="pdesc" class="mt-3 text-neutral-700 leading-relaxed"></p>
+  <div class="mt-6 p-5 rounded-2xl bg-[var(--snow)] border">
+   <div class="flex justify-between text-sm"><span>Unit price</span><b id="unit"></b></div>
+   <div class="flex items-center gap-3 mt-4"><span class="text-sm">Quantity</span>
+    <button id="dec" class="w-10 h-10 rounded-full border text-xl" aria-label="Decrease">−</button>
+    <input id="qty" inputmode="numeric" class="in !w-20 text-center" value="1" aria-label="Quantity">
+    <button id="inc" class="w-10 h-10 rounded-full border text-xl" aria-label="Increase">+</button><span id="stock" class="text-xs text-neutral-500 ml-auto"></span></div>
+   <p id="qerr" class="text-sm text-[var(--red)] mt-2 min-h-5"></p>
+   <div class="flex justify-between text-sm mt-1"><span>Selected quantity</span><b id="sq"></b></div>
+   <div class="flex justify-between text-sm"><span>Discount (1%)</span><b id="disc"></b></div>
+   <div class="flex justify-between text-lg mt-2 pt-2 border-t"><span>Total</span><b id="tot"></b></div>
+   <div class="flex gap-3 mt-5"><button id="add" class="btn ghost flex-1">Add to Cart</button><button id="buy" class="btn red flex-1">Buy Now</button></div></div>
+  <h3 class="mt-8 font-bold">Specifications</h3>
+  <table class="w-full text-sm mt-2"><tbody id="specs"></tbody></table></div></div>
+ <div class="max-w-6xl mx-auto px-4 pb-16"><h3 class="text-xl font-bold text-[var(--green)] mb-3">Videos</h3><div id="videos" class="grid sm:grid-cols-2 gap-4"></div></div></section>
+
+<section id="about" class="max-w-3xl mx-auto px-4 py-16"><h2 class="text-3xl font-bold text-[var(--green)]">About Us</h2>
+ <p class="mt-3 text-neutral-700">Lumière Noël is a temporary brand name. Edit this paragraph in <code>public/index.html</code> to tell your story.</p>
+ <h2 class="text-2xl font-bold text-[var(--green)] mt-10">FAQ</h2>
+ <details class="mt-3 border-b pb-2"><summary class="cursor-pointer font-medium">How is my price calculated?</summary><p class="mt-2 text-sm">One unit is $99. Two or more units get 1% off the total.</p></details>
+ <details class="mt-3 border-b pb-2"><summary class="cursor-pointer font-medium">Which currency will I be charged in?</summary><p class="mt-2 text-sm">The checkout shows the exact amount and currency before you pay. LKR display uses a fixed store rate.</p></details>
+ <h2 class="text-2xl font-bold text-[var(--green)] mt-10">Policies</h2>
+ <div class="grid gap-3 mt-3 text-sm text-neutral-700">
+  <details><summary class="font-medium cursor-pointer">Shipping information</summary><p class="mt-1">[Edit: delivery areas, times and fees.]</p></details>
+  <details><summary class="font-medium cursor-pointer">Return and refund policy</summary><p class="mt-1">[Edit: return window and conditions.]</p></details>
+  <details><summary class="font-medium cursor-pointer">Privacy policy</summary><p class="mt-1">We use your details only to process and deliver your order. We never see or store your card number.</p></details>
+  <details><summary class="font-medium cursor-pointer">Terms and conditions</summary><p class="mt-1">[Edit: your terms.]</p></details></div></section>
+
+<section id="contact" class="bg-[var(--green)] text-white"><form id="cf" class="max-w-xl mx-auto px-4 py-16 grid gap-3"><h2 class="text-3xl font-bold">Contact</h2>
+ <input class="in text-black" name="name" placeholder="Your name" required><input class="in text-black" type="email" name="email" placeholder="Email" required>
+ <textarea class="in text-black" name="body" rows="4" placeholder="How can we help?" required></textarea><button class="btn red">Send message</button><p id="cmsg"></p></form></section>
+
+<aside id="drawer" class="fixed inset-0 z-50 hidden"><div class="absolute inset-0 bg-black/50" id="shade"></div>
+ <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white p-6 overflow-y-auto">
+  <div class="flex justify-between"><h2 class="text-2xl font-bold">Your cart</h2><button id="close" aria-label="Close">✕</button></div>
+  <div id="cartBody" class="mt-4"></div>
+  <form id="co" class="hidden mt-5 grid gap-2"><h3 class="font-bold">Delivery details</h3>
+   <input class="in" name="name" placeholder="Full name" required><input class="in" type="email" name="email" placeholder="Email" required>
+   <input class="in" name="phone" placeholder="Mobile number" required><input class="in" name="address" placeholder="Delivery address" required>
+   <div class="grid grid-cols-2 gap-2"><input class="in" name="city" placeholder="City" required><input class="in" name="postal" placeholder="Postal code" required></div>
+   <input class="in" name="country" placeholder="Country" required><p id="payinfo" class="text-xs text-neutral-600"></p>
+   <button class="btn red">Pay securely with PayHere</button><p id="coerr" class="text-sm text-[var(--red)]"></p></form></div></aside>
+
+<script>
+const $=s=>document.querySelector(s);let C,cur=localStorage.cur||'USD',qty=1,cart=JSON.parse(localStorage.cart||'{"qty":0}');
+const SVG=(t,c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="${c}"/><text x="400" y="400" fill="#fff" font-size="40" text-anchor="middle" font-family="Georgia">${t}</text></svg>`);
+const PLACEHOLDERS=[SVG('Replace: main image','#0f3d2e'),SVG('Replace: image 2','#b3122b'),SVG('Replace: image 3','#14503b'),SVG('Replace: image 4','#8f0e22'),SVG('Replace: image 5','#0b2f23')];
+const SPECS=[['Length','[Edit: length]'],['Power source','[Edit]'],['Water resistance','[Edit: not specified]'],['Warranty','[Edit: not specified]']];
+// pricing mirrors lib/pricing.js (integer cents); server recomputes at checkout
+const price=n=>{const g=C.unitCents*n,t=n===1?g:Math.round(g*99/100);return{g,t,d:g-t}};
+const money=c=>cur==='USD'?'$'+(c/100).toFixed(2):'Rs. '+(Math.round(c*C.rate)/100).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+const valid=v=>/^\d+$/.test(v)&&+v>=1&&+v<=Math.min(1000,C.stock);
+function render(){$('#unit').textContent=money(C.unitCents)+(cur==='LKR'?' (1 USD = '+C.rate+' LKR, example rate)':'');
+ const p=price(qty);$('#sq').textContent=qty;$('#disc').textContent=p.d?'−'+money(p.d):'None';$('#tot').textContent=money(p.t);$('#badge').textContent=cart.qty;renderCart()}
+function setQty(v){const s=String(v).trim();if(!valid(s)){$('#qerr').textContent='Enter a whole number from 1 to '+Math.min(1000,C.stock)+'.';return}$('#qerr').textContent='';qty=+s;$('#qty').value=qty;render()}
+function saveCart(){localStorage.cart=JSON.stringify(cart);render()}
+function renderCart(){const b=$('#cartBody');if(!cart.qty){b.innerHTML='<p class="text-neutral-600">Your cart is empty. <a href="#shop" class="underline" onclick="drawer(0)">Browse the lights</a>.</p>';$('#co').classList.add('hidden');return}
+ const p=price(cart.qty);b.innerHTML=`<div class="flex gap-3"><img src="${C.media[0]?.url||PLACEHOLDERS[0]}" class="w-20 h-20 rounded object-cover"><div class="flex-1"><b>${C.name}</b><div class="text-sm">Unit ${money(C.unitCents)}</div>
+ <div class="flex items-center gap-2 mt-1"><button class="border rounded w-7" onclick="cq(-1)">−</button><span>${cart.qty}</span><button class="border rounded w-7" onclick="cq(1)">+</button><button class="text-sm underline ml-3" onclick="cart={qty:0};saveCart()">Remove</button></div></div></div>
+ <dl class="mt-4 text-sm grid grid-cols-2 gap-1"><dt>Subtotal</dt><dd class="text-right">${money(p.g)}</dd><dt>Discount</dt><dd class="text-right">${p.d?'−'+money(p.d):'None'}</dd><dt class="font-bold">Total (${cur})</dt><dd class="text-right font-bold">${money(p.t)}</dd></dl>
+ <a href="#shop" class="underline text-sm block mt-3" onclick="drawer(0)">Continue shopping</a>`;
+ $('#co').classList.remove('hidden');$('#payinfo').textContent='The payment page will show the exact amount and settlement currency before you pay.'}
+window.cq=d=>{const n=cart.qty+d;if(n>=1&&n<=Math.min(1000,C.stock)){cart.qty=n;saveCart()}};
+const drawer=o=>$('#drawer').classList.toggle('hidden',!o);
+async function init(){C=await (await fetch('/api/config')).json();const imgs=C.media.filter(m=>m.kind==='image').map(m=>m.url);while(imgs.length<5)imgs.push(PLACEHOLDERS[imgs.length]);
+ $('#pname').textContent=C.name;$('#pdesc').textContent=C.desc;$('#stock').textContent=C.stock+' in stock';$('#cur').value=cur;
+ const show=u=>{$('#main').src=u;$('#heroImg').src=imgs[0]};$('#thumbs').innerHTML=imgs.map((u,i)=>`<button data-i="${i}" class="rounded-lg overflow-hidden border"><img src="${u}" alt="Product thumbnail ${i+1}" class="aspect-square object-cover"></button>`).join('');
+ $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)$('#main').src=imgs[b.dataset.i]};$('#main').src=imgs[0];$('#heroImg').src=imgs[0];
+ const vids=C.media.filter(m=>m.kind==='video');$('#videos').innerHTML=[0,1].map(i=>vids[i]?`<video controls class="w-full rounded-xl" src="${vids[i].url}"></video>`:`<div class="aspect-video rounded-xl bg-neutral-200 grid place-items-center text-sm text-neutral-600">Video ${i+1}: upload in the admin dashboard</div>`).join('');
+ $('#specs').innerHTML=SPECS.map(r=>`<tr class="border-b"><td class="py-1.5 pr-4 font-medium">${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ $('#bulbs').innerHTML=Array.from({length:14},(_,i)=>`<span class="bulb" style="background:${['#ff4d5e','#ffd35c','#5ee08a','#fff'][i%4]};box-shadow:0 0 12px currentColor;animation-delay:${i*.17}s"></span>`).join('');
+ $('#snow').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s"></i>`).join('');
+ render();const q=new URLSearchParams(location.search),ref=q.get('order');if(ref)orderStatus(ref,q.get('result'))}
+async function orderStatus(ref,res){const o=await (await fetch('/api/order/'+ref)).json().catch(()=>null);const d=document.createElement('div');d.className='fixed inset-0 z-[60] bg-black/60 grid place-items-center p-4';
+ let h='<h2 class="text-2xl font-bold">Order '+ref+'</h2>';
+ if(o?.status==='Paid')h+=`<p class="mt-2">Payment confirmed. Reference: <b>${o.payment_ref}</b></p><p>${o.qty} × LED Fence Lights · ${o.pay_currency} ${(o.pay_amount_cents/100).toFixed(2)}</p><p class="text-sm mt-2">A confirmation email is on its way.</p>`,cart={qty:0},saveCart();
+ else if(res==='cancel'||o?.status==='Cancelled')h+='<p class="mt-2">Payment was cancelled. Your cart is still saved.</p>';
+ else h+='<p class="mt-2">We are waiting for your bank to confirm the payment. Refresh in a moment; do not pay twice.</p>';
+ d.innerHTML=`<div class="bg-white rounded-2xl p-6 max-w-md">${h}<button class="btn red mt-5" onclick="location.href='/'">Back to store</button></div>`;document.body.append(d)}
+$('#qty').onchange=e=>setQty(e.target.value);$('#inc').onclick=()=>setQty(qty+1);$('#dec').onclick=()=>setQty(qty-1);
+$('#cur').onchange=e=>{cur=localStorage.cur=e.target.value;render()};
+$('#add').onclick=()=>{cart.qty=Math.min(cart.qty+qty,Math.min(1000,C.stock));saveCart();drawer(1)};
+$('#buy').onclick=()=>{cart.qty=qty;saveCart();drawer(1)};
+$('#cartBtn').onclick=()=>drawer(1);$('#close').onclick=$('#shade').onclick=()=>drawer(0);
+$('#burger').onclick=()=>{$('#nav').classList.toggle('hidden');$('#nav').classList.toggle('absolute');$('#nav').classList.toggle('top-16');$('#nav').classList.toggle('left-0');$('#nav').classList.toggle('right-0');$('#nav').classList.toggle('bg-[var(--green)]');$('#nav').classList.toggle('p-4');$('#nav').classList.toggle('flex-col')};
+$('#co').onsubmit=async e=>{e.preventDefault();$('#coerr').textContent='';const body=Object.fromEntries(new FormData(e.target));body.qty=cart.qty;
+ const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();
+ if(!r.ok)return $('#coerr').textContent=j.error;const f=document.createElement('form');f.method='POST';f.action=j.action;
+ for(const[k,v]of Object.entries(j.fields)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit()};
+$('#cf').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});$('#cmsg').textContent=r.ok?'Thanks, we will reply soon.':'Please fill in every field.';if(r.ok)e.target.reset()};
+init();
+</script></body></html>
